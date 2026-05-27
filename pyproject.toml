@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "malaria-detection"
+version = "0.1.0"
+description = "Deep-learning pipeline for classifying malaria-infected red blood cell images."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{ name = "Phoebe Yao Zhang" }]
+license = { text = "MIT" }
+keywords = ["malaria", "deep-learning", "tensorflow", "medical-imaging", "cnn"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Medical Science Apps.",
+]
+dependencies = [
+    "tensorflow>=2.13,<2.20",
+    "opencv-python-headless>=4.5",
+    "pillow>=9.0",
+    "numpy>=1.23",
+    "pandas>=1.5",
+    "scikit-learn>=1.2",
+    "pyyaml>=6.0",
+    "matplotlib>=3.6",
+    "seaborn>=0.12",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.1",
+]
+
+[project.scripts]
+malaria-train = "malaria_detection.cli:_train_entry"
+malaria-predict = "malaria_detection.cli:_predict_entry"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+malaria_detection = ["py.typed"]

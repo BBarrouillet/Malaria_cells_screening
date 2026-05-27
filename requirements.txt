@@ -1,0 +1,18 @@
+# Core deep-learning stack
+tensorflow>=2.13,<2.20
+
+# Image I/O and color-space conversions
+opencv-python-headless>=4.5
+pillow>=9.0
+
+# Numerics, data, evaluation
+numpy>=1.23
+pandas>=1.5
+scikit-learn>=1.2
+
+# Configuration
+pyyaml>=6.0
+
+# Visualization (used by metrics.save_confusion_matrix_plot)
+matplotlib>=3.6
+seaborn>=0.12
